@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, AlertTriangle, Battery, Gauge, Power, Radio, Shield, Volume2, VolumeX } from 'lucide-react';
 import { Button, DataTable, EmptyState, MetricCard, PageHeader, Panel, Status } from '../components/ui';
+import { browserMode } from '../services/mode';
+import { useBrowserRuntime } from '../vision/browserRuntime';
 import { useWebSocket } from '../hooks/useWebSocket';
 import { advanceSpeed, liveScenario, safetyResponse, scenarios, type Scenario } from '../services/simulation';
 import { AudioAlertManager } from '../utils/audioAlert';
@@ -41,7 +43,9 @@ export default function SimulatorPage() {
   const [rows, setRows] = useState<Message[]>([]);
   const lastMessage = useRef('');
   const audio = useMemo(() => new AudioAlertManager(), []);
-  const live = useWebSocket(mode === 'live', false);
+  const local = useWebSocket(mode === 'live', false);
+  const browser = useBrowserRuntime();
+  const live = browserMode ? {telemetry:browser.telemetry,connectionStatus:browser.phase==='active'?'connected':'disconnected'} : local;
   const packet = mode === 'live' ? live.telemetry : null;
   const scenario = mode === 'manual' ? manual : liveScenario(packet, live.connectionStatus === 'connected', now);
   const driverLabel = mode === 'live' && scenario === 'critical' && (packet?.risk_cues?.length ?? 0) < 2 ? 'Critical driver alert' : scenarios[scenario];

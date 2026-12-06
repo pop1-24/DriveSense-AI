@@ -10,3 +10,7 @@
 
 
 - When stopping FastAPI separately with a video client still connected, an open MJPEG stream can keep an HTTP task alive until Uvicorn reaches its graceful-shutdown timeout. Leave the monitor or stop Vite first for an ordinary shutdown.
+
+## Browser AI
+
+The browser load depends on network access to the provider assets, secure-context camera permission and compatible WASM and graphics support. Processing rates depend on the device and currently use synchronous SDK calls. Browser archives do not sync across devices. The browser evaluation page explains the methodology. Recorded clip evaluation requires the Python application. Individual phones, glasses, lighting, recovery, and audible warnings need hands-on testing.

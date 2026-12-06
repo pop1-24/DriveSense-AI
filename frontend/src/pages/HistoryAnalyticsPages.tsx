@@ -1,3 +1,4 @@
+import { browserMode } from '../services/mode';
 import { useEffect, useRef, useState } from 'react';
 import { Activity, AlertTriangle, Clock3, Download, Filter, History, Shield, X } from 'lucide-react';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -145,7 +146,9 @@ export function HistoryPage() {
     setExporting(true);
     setExportError('');
     try {
-      const response = await fetch(backendUrl('/api/history/' + resource + '/csv?' + query));
+      const response = browserMode
+        ? new Response((await import('../vision/browserReports')).browserCsv(resource, params), {headers:{'Content-Type':'text/csv'}})
+        : await fetch(backendUrl('/api/history/' + resource + '/csv?' + query));
       if (!response.ok) {
         const failure = await response.json().catch(() => null);
         throw new Error(failure?.detail || 'Export unavailable');
@@ -173,7 +176,7 @@ export function HistoryPage() {
           <option value="newest">Newest</option><option value="oldest">Oldest</option><option value="longest">Longest duration</option></select></label>
         {resource === 'events' && <>
           <label className="grid gap-2 text-xs font-medium">Event type<select className="ds-input" value={type} onChange={(event) => setType(event.target.value)}><option value="">All types</option>
-            {['DROWSY_EYES','DROWSY_YAWN','DISTRACTED_HEAD_POSE','DISTRACTED_PHONE','CRITICAL_DROWSY','CRITICAL_DISTRACTED','CRITICAL_HIGH_SPEED_DROWSY'].map((key) => <option key={key} value={key}>{alertLabel(key)}</option>)}</select></label>
+            {['DROWSY_EYES','DROWSY_YAWN','DISTRACTED_HEAD_POSE','DISTRACTED_PHONE','CRITICAL_DROWSY','CRITICAL_DISTRACTED','CRITICAL_HIGH_SPEED_DROWSY','CRITICAL_COMBINED'].map((key) => <option key={key} value={key}>{alertLabel(key)}</option>)}</select></label>
           <label className="grid gap-2 text-xs font-medium">Severity<select className="ds-input" value={severity} onChange={(event) => setSeverity(event.target.value)}>
             <option value="">All severities</option><option value="warning">Warning</option><option value="critical">Critical</option><option value="unknown">Unknown</option></select></label>
         </>}

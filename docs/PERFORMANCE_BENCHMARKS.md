@@ -56,3 +56,7 @@ Event-level delay and duration accuracy and false alerts per valid observation h
 ## Phase 7 regression repeat
 
 The 30-second controlled harness was repeated on port 18109 after the backend origin and lifecycle changes. It delivered 689 distinct JPEGs at 23.0 FPS versus 713 at 23.7 FPS in Phase 6. Capture and face inference ran at 23.7 FPS, YOLO at 4.6 calls/s and WebSocket delivery at 10.3 messages/s. Process CPU averaged 477.9% of one logical core and ending RSS was 465.7 MiB. One capture overwrite was reported and the capture buffer capacity was one. The tail frame-processing mean and p95 were 7.6 ms and 16.0 ms. YOLO timing varied substantially, so use repeated runs to compare cold-start and tail latency. The performance harness uses the backend directly. Physical camera throughput, long-session thermals and labelled detection accuracy remain pending.
+
+## Browser integration timing
+
+A Chrome headless integration run with a controlled portrait capture measured a rolling sample of 17.5 capture frames/s, 7.1 face calls/s, and 2.5 object calls/s on the Windows development machine. This was a functional check with a short observation window, not a throughput benchmark for physical cameras or mobile devices. The runtime prioritizes recent frames. Consider the Performance preset on slower hardware.

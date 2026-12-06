@@ -1,3 +1,4 @@
+import { browserMode } from './mode';
 import type { DateRange, Overview } from './dashboard';
 import { backendUrl } from './backend';
 
@@ -9,6 +10,7 @@ export type Analytics = Omit<Overview, 'range'> & { range: HistoryRange; average
 export type HistoryResult = { total: number; items: (HistorySession | HistoryEvent)[] };
 
 export async function requestJson<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (browserMode) return (await import('../vision/browserReports')).browserRequest<T>(path);
   const response = await fetch(backendUrl(path), { cache: 'no-store', ...options });
   if (!response.ok) {
     const body = await response.json().catch(() => null);

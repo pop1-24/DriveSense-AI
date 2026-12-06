@@ -7,7 +7,7 @@ type DriverInput = { session_active?: boolean; source?: string; monitoring_statu
   driver_state: string; active_alert?: { event_type: string } | null; risk_cues?: string[] };
 
 export function liveScenario(packet: DriverInput | null, connected: boolean, now: number): Scenario {
-  if (!connected || !packet?.session_active || packet.source !== 'webcam' ||
+  if (!connected || !packet?.session_active || !['webcam','browser'].includes(packet.source ?? '') ||
       !['ready','phone_unavailable'].includes(packet.monitoring_status) ||
       (packet.monitoring_status === 'phone_unavailable' && packet.driver_state === 'NORMAL') ||
       now - packet.timestamp > 3 || packet.driver_state === 'UNAVAILABLE') return 'unavailable';

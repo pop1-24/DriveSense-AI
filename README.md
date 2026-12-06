@@ -153,3 +153,11 @@ Screenshots were captured from the running application. Camera imagery is synthe
 | ![Offline replay of a synthetic clip](docs/assets/screenshots/evaluation.png) | ![Settings and calibration controls](docs/assets/screenshots/settings.png) |
 
 </details>
+
+## Browser AI and Local Python modes
+
+[Open DriveSense AI](https://drive-sense-ai.vercel.app/) · [GitHub repository](https://github.com/pop1-24/DriveSense-AI)
+
+Use **Live Monitoring → Start Session** to enable the browser's camera. MediaPipe Face Landmarker and EfficientDet-Lite0 run on device in Browser AI Mode. The dashboard, analytics, history and CSV use this browser's stored sessions. The EV simulator retains both manual scenarios and a live browser input. The browser evaluation page explains labelled replay, which runs in Local Python Mode.
+
+The Windows launcher still starts the Python backend and local frontend by default. It supplies OpenCV, YOLOv8, SQLite and video replay. Set `VITE_APP_MODE=browser` when building or starting only the frontend to switch modes. See the [browser architecture](docs/BROWSER_AI_ARCHITECTURE.md) and [deployment configuration](docs/DEPLOYMENT.md).

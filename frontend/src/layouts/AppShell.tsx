@@ -6,6 +6,8 @@ import { Brand } from '../components/Brand';
 import { Button, Status } from '../components/ui';
 import { useBackendHealth } from '../hooks/useBackendHealth';
 import { navigation } from '../navigation';
+import { browserMode } from '../services/mode';
+import { stopBrowserMonitoring, useBrowserStream } from '../vision/browserRuntime';
 import { monitoringLabel } from '../services/backend';
 
 export function useShellBackend() {
@@ -29,6 +31,7 @@ export function AppShell() {
   const drawer = useRef<HTMLDialogElement>(null);
   const { pathname } = useLocation();
   const backend = useBackendHealth();
+  const stream = useBrowserStream();
   const reducedMotion = useReducedMotion();
   const current = navigation.find(({ to }) => to === pathname);
   const tracking = backend.health?.monitoring_status;
@@ -66,9 +69,10 @@ export function AppShell() {
           </nav>
         </div>
         <div className="flex flex-wrap gap-2" role="status" aria-label="System status">
-          <Status label={backend.state === 'online' ? 'Backend online' : backend.state === 'checking' ? 'Checking backend' : 'Backend offline'}
+          {browserMode ? <><Status label="Browser AI Mode" tone="info" />
+            {stream && <Button onClick={() => stopBrowserMonitoring()}>Stop camera</Button>}</> : <><Status label={backend.state === 'online' ? 'Backend online' : backend.state === 'checking' ? 'Checking backend' : 'Backend offline'}
             tone={backend.state === 'online' ? 'success' : backend.state === 'offline' ? 'critical' : 'neutral'} />
-          <div className="hidden md:block"><Status label={monitoringLabel(tracking)} tone={tracking === 'ready' ? 'success' : 'neutral'} /></div>
+          <div className="hidden md:block"><Status label={monitoringLabel(tracking)} tone={tracking === 'ready' ? 'success' : 'neutral'} /></div></>}
         </div>
       </header>
       <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1480px] px-4 py-6 sm:px-7 sm:py-8 lg:px-8">

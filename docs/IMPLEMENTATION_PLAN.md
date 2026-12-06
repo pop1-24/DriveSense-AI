@@ -205,3 +205,12 @@ See the [test report](TEST_REPORT.md), [demonstration guide](DEMO_GUIDE.md) and 
 - [x] Document project setup and link upstream model and licensing information.
 - [x] Capture application screenshots using synthetic input and an isolated fixture database.
 - [ ] Keep future public release gated on the owner's approval and a separate rights, privacy and deployment review.
+
+## Phase 10 browser AI
+
+- [x] Verify renamed GitHub account and existing Vercel project. Keep implementation on `browser-ai` for testing.
+- [x] Implement explicit camera start, model loading and cleanup, EAR/MAR/pose, EfficientDet phone presence and elapsed-time state rules.
+- [x] Integrate browser-local settings, calibration, records, reports, CSV, monitor and simulator. Explain replay availability in Browser AI mode.
+- [x] Run model integration with controlled Chrome camera input and no Python connection. Run 39 Python tests and the local browser integration suite.
+- [ ] Complete Vercel Preview verification, then promote verified changes to main and production.
+- [ ] Check a physical webcam, device switching, audio and labelled driver footage. Browser replay and hardware-level validation remain open.

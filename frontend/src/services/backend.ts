@@ -1,3 +1,4 @@
+import { browserMode } from './mode';
 const override = import.meta.env.VITE_API_URL?.replace(/\/+$/, '');
 
 export function backendUrl(path: string) {
@@ -18,6 +19,7 @@ export interface BackendHealth {
 }
 
 export async function queryHealth(signal: AbortSignal): Promise<BackendHealth> {
+  if (browserMode) return {status:'online',active_session:null,monitoring_status:'inactive',fps:0};
   const response = await fetch(backendUrl('/health'), { signal, cache: 'no-store' });
   if (!response.ok) throw new Error('Backend health check failed');
   const health = await response.json() as BackendHealth;

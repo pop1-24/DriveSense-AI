@@ -135,3 +135,7 @@ Calibration accepts at least 20 unique stable frontal webcam samples over at lea
 ## Phase 7 verification boundary
 
 Synthetic state-machine tests and controlled browser fixtures verify event persistence, unavailable-signal handling and state transitions. No held-out labelled driver clips were available. See the [evaluation workflow](PERFORMANCE_BENCHMARKS.md#detection-evaluation-procedure) and the [stationary webcam checks](DEMO_GUIDE.md#troubleshooting-and-manual-acceptance).
+
+## Browser measurements
+
+Browser EAR and MAR reuse the Python landmark groups in pixel coordinates. Browser pose uses a MediaPipe transformation matrix, while Python uses solvePnP. Browser phone presence uses the EfficientDet COCO cell-phone class, while Python uses YOLOv8. Both apply elapsed-time rules and avoid confirming normal state when required observations are absent. See [browser thresholds and storage](BROWSER_AI_ARCHITECTURE.md).

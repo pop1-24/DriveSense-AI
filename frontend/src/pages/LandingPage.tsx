@@ -1,3 +1,4 @@
+import { browserMode } from '../services/mode';
 import { Activity, ArrowDown, ArrowRight, Camera, ChevronRight, Eye, ScanFace, ShieldCheck, Smartphone, Zap } from 'lucide-react';
 import { Brand } from '../components/Brand';
 import { ButtonLink, Panel } from '../components/ui';
@@ -5,12 +6,12 @@ import { ButtonLink, Panel } from '../components/ui';
 const features = [
   { icon: Eye, title: 'Drowsiness detection', description: 'Eye opening and mouth movement are measured over time to flag sustained closure and signs of yawning.' },
   { icon: ScanFace, title: 'Head-pose tracking', description: 'Pitch, yaw, and roll estimate head orientation and help identify sustained head turns outside the configured range.' },
-  { icon: Smartphone, title: 'Visible phone detection', description: 'YOLOv8n identifies visible mobile phones in the camera feed and flags sustained presence.' },
+  { icon: Smartphone, title: 'Visible phone detection', description: browserMode ? 'EfficientDet checks for phones visible in the browser camera feed.' : 'YOLOv8n identifies visible mobile phones in the camera feed and flags sustained presence.' },
 ];
 
 const pipeline = [
-  { icon: Camera, title: 'Capture', description: 'A connected webcam provides timestamped frames through OpenCV.' },
-  { icon: ScanFace, title: 'Measure', description: 'MediaPipe landmarks and YOLOv8n extract facial and phone signals.' },
+  { icon: Camera, title: 'Capture', description: browserMode ? 'Your browser provides timestamped frames after camera permission.' : 'A connected webcam provides timestamped frames through OpenCV.' },
+  { icon: ScanFace, title: 'Measure', description: browserMode ? 'MediaPipe and EfficientDet extract facial and phone signals on device.' : 'MediaPipe landmarks and YOLOv8n extract facial and phone signals.' },
   { icon: Activity, title: 'Assess', description: 'Timed thresholds and signal smoothing determine when to raise an alert.' },
   { icon: ShieldCheck, title: 'Respond', description: 'The cockpit surfaces alerts, logs events, and sends risk signals to the simulator.' },
 ];
@@ -23,6 +24,7 @@ export function LandingPage() {
     <header className="border-b border-ev-border bg-[#101827]">
       <div className="landing-container flex min-h-[72px] flex-wrap items-center justify-between gap-3 py-3">
         <Brand />
+        {browserMode && <span className="text-xs font-medium text-ev-accent">Browser AI Mode</span>}
         <nav aria-label="Landing" className="order-3 flex w-full items-center gap-5 border-t border-ev-border pt-3 text-xs font-medium text-ev-muted sm:order-none sm:w-auto sm:gap-7 sm:border-0 sm:pt-0 sm:text-sm">
           <a href="#capabilities">Capabilities</a><a href="#pipeline">Pipeline</a><a href="#project">Project</a>
         </nav>
@@ -42,7 +44,7 @@ export function LandingPage() {
               Driver awareness for <span className="text-ev-accent">electric mobility.</span>
             </h1>
             <p className="mt-6 max-w-[35ch] text-[15px] leading-7 text-[#b4c3d6] sm:text-base">
-              DriveSense AI uses local computer vision to detect signs of driver drowsiness and distraction and demonstrate EV safety responses in simulation.
+              {browserMode ? 'Use your webcam for on-device driver monitoring. Camera access starts only when you request it, and EV responses are simulated.' : 'DriveSense AI uses local computer vision to detect signs of driver drowsiness and distraction and demonstrate EV safety responses in simulation.'}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink to="/dashboard">Launch Dashboard <ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>
@@ -54,7 +56,7 @@ export function LandingPage() {
       <section aria-label="Technology overview" className="border-b border-ev-border bg-[#101827]">
         <div className="landing-container flex flex-wrap items-center gap-x-8 gap-y-3 py-5 text-sm">
           <span className="font-mono text-xs uppercase tracking-widest text-ev-muted">Core technologies</span>
-          {['OpenCV', 'MediaPipe', 'YOLOv8n', 'FastAPI', 'SQLite'].map((item) => <span key={item} className="font-semibold text-ev-text/85">{item}</span>)}
+          {(browserMode?['Web Camera API','MediaPipe','EfficientDet-Lite0','WebAssembly','React']:['OpenCV', 'MediaPipe', 'YOLOv8n', 'FastAPI', 'SQLite']).map((item) => <span key={item} className="font-semibold text-ev-text/85">{item}</span>)}
         </div>
       </section>
       <section id="capabilities" className="landing-container landing-section">

@@ -58,7 +58,7 @@ export interface TelemetryPacket {
   mouth_open_duration: number;
   distraction_duration: number;
   phone_detected: boolean | null;
-  source?: 'webcam' | 'synthetic' | 'camera_unavailable';
+  source?: 'webcam' | 'browser' | 'synthetic' | 'camera_unavailable';
   raw_signals?: Pick<TelemetryPacket, 'ear' | 'mar' | 'yaw' | 'pitch' | 'roll'> | null;
   perclos_pct?: number | null;
   perclos_valid_seconds?: number | null;
@@ -94,7 +94,7 @@ export interface SessionSummary {
   start_time: number;
   end_time?: number;
   duration_seconds: number;
-  safety_score: number;
+  safety_score: number | null;
   total_drowsy_events: number;
   total_distracted_events: number;
   total_critical_events: number;

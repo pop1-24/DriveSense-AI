@@ -1,3 +1,4 @@
+import { browserMode } from './mode';
 import { backendUrl } from './backend';
 
 export const dateRanges = [
@@ -48,6 +49,7 @@ export interface Overview {
 }
 
 async function dashboardRequest<T>(path: string, signal: AbortSignal): Promise<T> {
+  if (browserMode) return (await import('../vision/browserReports')).browserRequest<T>(path);
   const response = await fetch(backendUrl(path), { signal, cache: 'no-store' });
   if (!response.ok) throw new Error('Dashboard data unavailable');
   return await response.json() as T;
@@ -63,7 +65,7 @@ export function alertLabel(type: string) {
   const labels: Record<string, string> = {
     DROWSY_EYES: 'Eye closure', DROWSY_YAWN: 'Yawning',
     DISTRACTED_HEAD_POSE: 'Head-pose distraction', DISTRACTED_PHONE: 'Phone detected',
-    CRITICAL_DROWSY: 'Critical drowsiness', CRITICAL_DISTRACTED: 'Critical distraction',
+    CRITICAL_COMBINED: 'Critical combined risk', CRITICAL_DROWSY: 'Critical drowsiness', CRITICAL_DISTRACTED: 'Critical distraction',
     CRITICAL_HIGH_SPEED_DROWSY: 'Critical high-speed drowsiness',
   };
   return labels[type] ?? type.toLowerCase().replace(/_/g, ' ');

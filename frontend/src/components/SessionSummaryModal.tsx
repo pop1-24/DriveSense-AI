@@ -69,8 +69,8 @@ export const SessionSummaryModal: React.FC<SessionSummaryModalProps> = ({
               Heuristic session score
             </span>
             <div className="flex items-baseline space-x-2 mt-1">
-              <span className="text-4xl font-black font-mono text-white">{score.toFixed(0)}</span>
-              <span className="text-sm text-slate-400 font-medium">/ 100</span>
+              <span className="text-4xl font-black font-mono text-white">{score?.toFixed(0) ?? 'Unavailable'}</span>
+              {score!==null && <span className="text-sm text-slate-400 font-medium">/ 100</span>}
             </div>
             <p className="text-xs text-slate-400 mt-1">
               Based on logged alerts. Recorded session time may include unobserved periods.

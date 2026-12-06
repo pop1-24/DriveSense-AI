@@ -43,3 +43,7 @@ npm.cmd run dev -- --host 127.0.0.1 --strictPort
 - [ ] Exercise manual and live simulation and verify calibration persistence. Check both terminals and the frontend proxy if the backend is offline.
 - [ ] Verify offline replay. Check codec, extension and duration if a video is rejected.
 - [ ] Observe a longer physical webcam session for temperatures, frame pacing and recovery.
+
+## Hosted rehearsal
+
+Open [the hosted application](https://drive-sense-ai.vercel.app/) on a compatible HTTPS browser. Use Live Monitoring and Start Session while seated. Confirm the permission prompt, model states and real EAR, MAR and pose values. Leave the same browser tab visible when switching to the EV simulator so it can read the active session. Use Stop camera before sharing the window or leaving the workspace. Browser-local reports appear after session finalization.

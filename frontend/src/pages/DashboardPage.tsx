@@ -1,3 +1,4 @@
+import { browserMode } from '../services/mode';
 import { readPreferences } from '../services/preferences';
 import { lazy, Suspense, useState } from 'react';
 import { Activity, AlertOctagon, ArrowRight, Camera, Clock3, Database, Eye, Radio, ScanFace, Shield, Smartphone } from 'lucide-react';
@@ -15,11 +16,11 @@ const labels: Record<ComponentStatus, string> = {
 
 function HealthStrip({ connected, checking, status }: { connected: boolean; checking: boolean; status: DashboardStatus | null }) {
   const items = [
-    { icon: Radio, name: 'Backend', value: connected ? 'available' : checking ? 'unknown' : 'unavailable' },
-    { icon: Database, name: 'Database', value: status?.database ?? 'unknown' },
+    { icon: Radio, name: browserMode ? 'Browser runtime' : 'Backend', value: connected ? 'available' : checking ? 'unknown' : 'unavailable' },
+    { icon: Database, name: browserMode ? 'Browser storage' : 'Database', value: status?.database ?? 'unknown' },
     { icon: Camera, name: 'Camera', value: status?.camera ?? 'unknown' },
     { icon: ScanFace, name: 'MediaPipe', value: status?.mediapipe ?? 'unknown' },
-    { icon: Smartphone, name: 'YOLO', value: status?.yolo ?? 'unknown' },
+    { icon: Smartphone, name: browserMode ? 'EfficientDet' : 'YOLO', value: status?.yolo ?? 'unknown' },
     { icon: Activity, name: 'WebSocket', value: 'inactive' },
   ] as const;
   return <Panel className="overflow-hidden">
@@ -31,7 +32,7 @@ function HealthStrip({ connected, checking, status }: { connected: boolean; chec
     <dl className="grid grid-cols-2 divide-ev-border sm:grid-cols-3 xl:grid-cols-6 xl:divide-x">
       {items.map(({ icon: Icon, name, value }) => <div key={name} className="min-w-0 px-4 py-3">
         <dt className="flex items-center gap-2 text-xs font-medium text-ev-muted"><Icon className="size-4 text-ev-accent" aria-hidden="true" />{name}</dt>
-        <dd className="mt-2"><Status label={name === 'WebSocket' ? 'Live view only' : labels[value]} tone={value === 'active' || value === 'available' ? 'success' : value === 'unavailable' ? 'warning' : 'neutral'} /></dd>
+        <dd className="mt-2"><Status label={name === 'WebSocket' ? (browserMode ? 'On-device' : 'Live view only') : labels[value]} tone={value === 'active' || value === 'available' ? 'success' : value === 'unavailable' ? 'warning' : 'neutral'} /></dd>
       </div>)}
     </dl>
   </Panel>;
@@ -96,7 +97,7 @@ export function DashboardPage() {
     {state === 'offline' ? <div className="space-y-2">
       <ErrorState message="Backend offline. Reconnect FastAPI to view recorded sessions and alerts. Connection checks retry automatically." />
     </div> : failed ? <div className="space-y-2">
-      <ErrorState message="Session records could not be loaded. Check database availability and try again." />
+      <ErrorState message="Session records could not be loaded. Check storage availability and try again." />
       <Button onClick={retry}>Retry dashboard</Button>
     </div> : data && totals ? <>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">

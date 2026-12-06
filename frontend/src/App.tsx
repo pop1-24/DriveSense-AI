@@ -5,14 +5,15 @@ import { ButtonLink, EmptyState, LoadingState } from './components/ui';
 import { AppShell } from './layouts/AppShell';
 import { DashboardPage } from './pages/DashboardPage';
 import { LandingPage } from './pages/LandingPage';
+import { browserMode } from './services/mode';
 import { navigation } from './navigation';
 
-const EvaluationPage = lazy(() => import('./pages/EvaluationPage'));
-const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const EvaluationPage = lazy(() => browserMode ? import('./pages/BrowserEvaluationPage') : import('./pages/EvaluationPage'));
+const SettingsPage = lazy(() => browserMode ? import('./pages/BrowserSettingsPage') : import('./pages/SettingsPage'));
 const SimulatorPage = lazy(() => import('./pages/SimulatorPage'));
 const AnalyticsPage = lazy(() => import('./pages/HistoryAnalyticsPages').then((pages) => ({ default: pages.AnalyticsPage })));
 const HistoryPage = lazy(() => import('./pages/HistoryAnalyticsPages').then((pages) => ({ default: pages.HistoryPage })));
-const LiveMonitoringPage = lazy(() => import('./pages/LiveMonitoringPage'));
+const LiveMonitoringPage = lazy(() => browserMode ? import('./pages/BrowserMonitoringPage') : import('./pages/LiveMonitoringPage'));
 
 function RouteEffects() {
   const { pathname } = useLocation();

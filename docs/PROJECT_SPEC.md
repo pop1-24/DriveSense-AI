@@ -55,3 +55,7 @@ Use Inter or a system sans fallback, JetBrains Mono with tabular numerals for te
 ## Phase 7 demonstration scope
 
 The demonstration is stationary and local. Dashboard and history summarize actual recorded sessions and events. The monitor separately displays unavailable, synthetic and stale evidence. Debrief duration is elapsed session time and the heuristic score derives from logged alerts. The simulator uses virtual drivers, vehicle state and CAN output. See the [demonstration guide](DEMO_GUIDE.md) and [known limitations](KNOWN_LIMITATIONS.md).
+
+## Browser-hosted mode
+
+The public frontend runs actual face and phone model inference after explicit browser camera permission. Browser-local records support the overview, analytics and history. Local Python Mode continues to provide SQLite, YOLOv8 and offline video evaluation. EV safety interventions remain software simulations.

@@ -1,3 +1,4 @@
+import { browserMode } from '../services/mode';
 import { Activity, Camera, Cpu, Gauge, ScanFace, Shield, Smartphone, Timer } from 'lucide-react';
 import type { TelemetryPacket } from '../types';
 import { MetricCard, Panel, Status } from './ui';
@@ -94,10 +95,10 @@ export function DetectionStatus({ telemetry }: { telemetry: TelemetryPacket | nu
   const perf = telemetry?.performance;
   const status = telemetry?.monitoring_status;
   const modules = [
-    { icon: Camera, label: 'Camera', value: status === 'stale' ? 'Stale' : telemetry?.source === 'webcam' ? 'Streaming' :
+    { icon: Camera, label: 'Camera', value: status === 'stale' ? 'Stale' : ['webcam','browser'].includes(telemetry?.source ?? '') ? 'Streaming' :
       telemetry?.source === 'synthetic' ? 'Preview only' : telemetry?.source === 'camera_unavailable' ? 'Unavailable' : 'Unknown' },
     { icon: ScanFace, label: 'MediaPipe', value: telemetry?.ear != null ? 'Tracking' : telemetry?.modules?.mediapipe === 'available' ? 'Loaded' : 'Unknown' },
-    { icon: Cpu, label: 'YOLOv8', value: telemetry?.phone_detected != null ? 'Detecting' :
+    { icon: Cpu, label: browserMode ? 'EfficientDet-Lite0' : 'YOLOv8', value: telemetry?.phone_detected != null ? 'Detecting' :
       telemetry?.modules?.yolo === 'available' ? 'Loaded' : telemetry?.modules?.yolo === 'unavailable' ? 'Unavailable' : 'Unknown' },
   ];
   return <Panel className="p-4 sm:p-5">
@@ -117,7 +118,7 @@ export function DetectionStatus({ telemetry }: { telemetry: TelemetryPacket | nu
         ['Phone inference', fmt(perf?.phone_inference_hz, 1, ' calls/s')],
         ['Frame processing mean / p95', fmt(perf?.processing_ms, 0, ' ms') + ' / ' + fmt(perf?.processing_p95_ms, 0, ' ms')],
         ['MJPEG parts · all clients', fmt(perf?.mjpeg_parts_hz, 1, '/s')],
-        ['WebSocket received', fmt(telemetry?.telemetry_receive_hz, 1, ' msg/s')],
+        [browserMode ? 'Browser telemetry published' : 'WebSocket received', fmt(telemetry?.telemetry_receive_hz, 1, ' msg/s')],
         ['Process CPU · one core = 100%', fmt(perf?.cpu_percent_one_core, 0, '%')],
         ['Process memory', fmt(perf?.rss_mib, 1, ' MiB')],
         ['Overwritten capture frames', fmt(perf?.dropped_frames, 0)],

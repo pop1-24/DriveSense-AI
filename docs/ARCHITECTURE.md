@@ -134,3 +134,7 @@ sequenceDiagram
 ```
 
 `frontend/src/main.tsx` mounts `App.tsx`. React Router selects a page in the workspace shell. Data hooks read the HTTP API through typed services. The live page uses its telemetry hook, while a separate browser image connection receives MJPEG. The simulator accepts either virtual user-selected scenarios or fresh monitoring cues. The replay endpoint decodes an uploaded local clip with an independent worker and optional interval annotations. Replay does not take ownership of the webcam or write monitoring sessions.
+
+## Browser runtime
+
+In Browser AI Mode, React selects the browser monitor and settings, and the shared reporting services route requests to a browser-local adapter. No Python server is needed. The camera session can continue while you navigate the workspace. An intentional stop, a hidden tab or leaving the document releases it. See [browser architecture](BROWSER_AI_ARCHITECTURE.md).

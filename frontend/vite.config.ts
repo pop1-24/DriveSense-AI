@@ -20,6 +20,9 @@ export default defineConfig(({ mode }) => {
   };
   return {
     plugins: [react()],
+    define: process.env.VERCEL === '1' && !process.env.VITE_APP_MODE
+      ? { 'import.meta.env.VITE_APP_MODE': JSON.stringify('browser') }
+      : {},
     server: { port: 5173, host: '127.0.0.1', proxy },
     preview: { host: '127.0.0.1', proxy },
   };

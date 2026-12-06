@@ -1,3 +1,4 @@
+import { browserMode } from '../services/mode';
 import { useEffect, useState } from 'react';
 import type { TelemetryPacket } from '../types';
 import { audioAlert } from '../utils/audioAlert';
@@ -21,7 +22,7 @@ export function useWebSocket(enabled = true, useAudio = true) {
   const [connectionStatus, setConnectionStatus] = useState<'connected' | 'connecting' | 'disconnected'>('connecting');
 
   useEffect(() => {
-    if (!enabled) {
+    if (!enabled || browserMode) {
       setTelemetry(null);
       setHistory([]);
       setConnectionStatus('connecting');

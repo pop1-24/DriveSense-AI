@@ -64,3 +64,6 @@ Thumbs.db
 /tmp/
 /artifacts/
 /driver-images/
+
+# Vercel local project metadata and pulled environment files
+.vercel/
