@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: dark; }
+  body { @apply bg-ev-bg font-sans text-ev-text antialiased; }
+  code, pre { @apply font-mono; }
+  ::selection { @apply bg-ev-accent text-ev-bg; }
+  :focus-visible { @apply outline outline-2 outline-offset-4 outline-ev-accent; }
+}
+
+@layer components {
+  .ds-panel { @apply rounded-xl border border-ev-border bg-ev-card shadow-[0_4px_16px_#070c1640]; }
+  .ds-button { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-transparent px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .ds-button-primary { @apply border-ev-accent bg-ev-accent text-ev-bg hover:border-sky-300 hover:bg-sky-300; }
+  .ds-button-secondary { @apply border-ev-border bg-ev-card text-ev-text hover:border-ev-muted hover:bg-[#202d41]; }
+  .ds-button-ghost { @apply text-ev-muted hover:bg-ev-card hover:text-ev-text; }
+  .ds-input { @apply w-full min-w-0 rounded-lg border border-ev-border bg-ev-bg px-3 py-2.5 font-mono text-sm text-ev-text; }
+  .ds-nav-link { @apply relative flex min-h-11 items-center gap-3 rounded-lg border border-transparent px-3 text-sm font-medium text-ev-muted transition-colors hover:bg-ev-card hover:text-ev-text; }
+  .ds-nav-active { @apply border-ev-accent/20 bg-ev-accent/10 text-ev-accent; }
+  .ds-nav-compact { @apply justify-center px-0; }
+  .ds-drawer { @apply fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-none w-[min(19rem,90vw)] max-w-none border-r border-ev-border bg-[#101827] text-ev-text; }
+  .ds-drawer::backdrop, .ds-dialog::backdrop { background: rgb(5 10 20 / 76%); }
+  .ds-dialog { @apply w-[min(32rem,calc(100vw-2rem))] max-h-[90dvh] overflow-y-auto rounded-xl border border-ev-border bg-ev-card p-5 text-ev-text shadow-2xl sm:p-6; }
+  .landing-container { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-9; }
+  .landing-section { @apply scroll-mt-8 py-14 sm:py-[76px]; }
+  .landing-hero-image { @apply pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover; object-position: center 59%; }
+  .landing-hero-scrim {
+    @apply pointer-events-none absolute inset-0 -z-10;
+    background: linear-gradient(90deg, #0b1120 0%, #0b1120f2 24%, #0b1120a0 46%, #0b11200d 75%), linear-gradient(0deg, #0b1120 0%, transparent 32%);
+  }
+  @media (max-width: 640px) {
+    .landing-hero-image { object-position: 62% center; }
+    .landing-hero-scrim { background: linear-gradient(90deg, #0b1120f2, #0b112067), linear-gradient(0deg, #0b1120 0%, transparent 70%); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

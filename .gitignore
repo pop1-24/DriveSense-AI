@@ -1,0 +1,66 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies, build output, and logs
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+/backend/dms_sessions.settings.json
+
+# Local SQLite data and associated journal files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Local runtime logs and editor or OS files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep local recordings and private exports out of version control.
+/recordings/
+/private-exports/
+*.avi
+*.mov
+*.mp4
+*.mkv
+*.webm
+
+# Local model assets are obtained from their original providers.
+*.pt
+*.task
+
+# Local configuration, diagnostic output and private media
+*.settings.json
+*.db-journal
+*.db-wal
+*.db-shm
+*.pem
+*.key
+/id_rsa*
+/uploads/
+/tmp/
+/artifacts/
+/driver-images/
