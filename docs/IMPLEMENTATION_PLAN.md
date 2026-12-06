@@ -212,5 +212,5 @@ See the [test report](TEST_REPORT.md), [demonstration guide](DEMO_GUIDE.md) and 
 - [x] Implement explicit camera start, model loading and cleanup, EAR/MAR/pose, EfficientDet phone presence and elapsed-time state rules.
 - [x] Integrate browser-local settings, calibration, records, reports, CSV, monitor and simulator. Explain replay availability in Browser AI mode.
 - [x] Run model integration with controlled Chrome camera input and no Python connection. Run 39 Python tests and the local browser integration suite.
-- [ ] Complete Vercel Preview verification, then promote verified changes to main and production.
+- [x] Push browser-ai, pass protected Vercel Preview verification, fast-forward main and pass production browser verification.
 - [ ] Check a physical webcam, device switching, audio and labelled driver footage. Browser replay and hardware-level validation remain open.

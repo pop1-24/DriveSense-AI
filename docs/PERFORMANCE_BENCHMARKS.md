@@ -60,3 +60,5 @@ The 30-second controlled harness was repeated on port 18109 after the backend or
 ## Browser integration timing
 
 A Chrome headless integration run with a controlled portrait capture measured a rolling sample of 17.5 capture frames/s, 7.1 face calls/s, and 2.5 object calls/s on the Windows development machine. This was a functional check with a short observation window, not a throughput benchmark for physical cameras or mobile devices. The runtime prioritizes recent frames. Consider the Performance preset on slower hardware.
+
+A later production run with a controlled portrait measured 13.4 capture frames/s, 6.5 facial calls/s, and 2.6 object calls/s, with a rolling processing mean of 118 ms and p95 of 200 ms. A separate controlled phone crop run measured 68 ms mean and 213 ms p95 on local preview. Short runs and warm-up vary. The browser pipeline still needs worker isolation and broader device profiling before making responsiveness guarantees.

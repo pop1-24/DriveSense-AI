@@ -35,3 +35,9 @@ The optional `--camera-fixture path.y4m` supplies a controlled face video to Chr
 ## Future deployments
 
 Push a feature branch to GitHub and confirm a Preview build in the existing Vercel project. Verify the Preview workflow and browser permissions before merging to main. The Vercel Git integration builds main for production. Verify the deployment's commit and each route, including a hard refresh at /monitor. If the Git integration needs reconnection, select the renamed private GitHub repository in Vercel Project Settings, then confirm the root and variables above. For CLI use, authenticate with `vercel login`, link the existing project using `vercel link --project drive-sense-ai` from the project root, and deploy from a clean checkout with `vercel` or `vercel --prod` after verification. Confirm the active account and project before deploying.
+
+## Verified release
+
+The Browser AI code is commit 478b8ddadc251981843102042631b30eb27e4a28. The protected Preview and public production alias both passed the Chrome browser suite on December 7, 2026. It covered all eight direct routes and refreshes, desktop and mobile widths, camera permission denial, actual Face Landmarker measurements and both model initializations on a controlled webcam fixture, track cleanup, browser history and settings, EV manual mode, and zero Python API or WebSocket requests. A separate controlled labelled phone crop produced a genuine EfficientDet detection. This does not validate real driving accuracy.
+
+The production camera policy allowed same-origin permission. Requests for Python database, YOLO weight and environment file paths returned the public SPA shell. The GitHub repository remains private.
